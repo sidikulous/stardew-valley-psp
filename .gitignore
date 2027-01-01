@@ -1,0 +1,9 @@
+# Made by the build
+__pycache__/
+*.pyc
+/dist/
+/program/
+/tools/unpack/libfast.*
+/tools/staging/
+/assets/
+/assets.pak

@@ -1,0 +1,58 @@
+name: Problem
+description: The converter or the game does not work correctly
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where is the problem?
+      options: [In the converter, In the game on a PSP, In the game in PPSSPP]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: Write the steps, so that the problem can be repeated.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Converter: the text of \"Show details\""
+      description: Select "Show details", then "Copy", and paste the text here. The converter removes your user name and the names of your folders from it.
+      render: text
+  - type: upload
+    id: log
+    attributes:
+      label: "Game: the log file"
+      description: "Connect the PSP with USB, or open the memory stick on your computer. The file is PSP/GAME/Stardew Valley/sdwv.log. Each start of the game makes a new log: if you started the game again after the problem, attach sdwv-1.log too. sdwv-2.log and sdwv-3.log are older."
+    validations:
+      accept: ".log,.txt"
+  - type: upload
+    id: pictures
+    attributes:
+      label: Photo or video of the screen
+      description: This helps if something looks wrong. A phone photo can contain the place where you took it. A screenshot of the photo does not.
+    validations:
+      accept: ".png,.jpg,.jpeg,.webp,.mp4,.mov"
+  - type: input
+    id: system
+    attributes:
+      label: PSP model and firmware, or computer
+      placeholder: PSP-3000, ARK-4 / Windows 11
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Version
+      description: The version of the converter, or the build number from the title screen of the game
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: I did not attach game files or converted files.
+          required: true

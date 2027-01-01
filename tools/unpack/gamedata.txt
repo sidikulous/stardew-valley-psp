@@ -1,0 +1,139 @@
+AudioCueData Id FilePaths Category StreamedVorbis:b Looped:b UseReverb:b CustomFields
+BigCraftables.BigCraftableData Name DisplayName Description Price:i Fragility:i CanBePlacedOutdoors:b CanBePlacedIndoors:b IsLamp:b Texture SpriteIndex:i ContextTags CustomFields
+Buffs.BuffAttributesData CombatLevel:f FarmingLevel:f FishingLevel:f MiningLevel:f LuckLevel:f ForagingLevel:f MaxStamina:f MagneticRadius:f Speed:f Defense:f Attack:f AttackMultiplier:f Immunity:f KnockbackMultiplier:f WeaponSpeedMultiplier:f CriticalChanceMultiplier:f CriticalPowerMultiplier:f WeaponPrecisionMultiplier:f
+Buffs.BuffData DisplayName Description IsDebuff:b GlowColor Duration:i MaxDuration:i IconTexture IconSpriteIndex:i Effects ActionsOnApply CustomFields
+Buildings.BuildingActionTile Id Tile:p Action
+Buildings.BuildingChest Id Type:i Sound InvalidItemMessage InvalidItemMessageCondition InvalidCountMessage ChestFullMessage DisplayTile:v DisplayHeight:f
+Buildings.BuildingData Name NameForGeneralType Description Texture Skins DrawShadow:b UpgradeSignTile:v UpgradeSignHeight:f Size:p FadeWhenBehind:b SourceRect:r SeasonOffset:p DrawOffset:v SortTileOffset:f CollisionMap AdditionalPlacementTiles BuildingType Builder BuildCondition BuildDays:i BuildCost:i BuildMaterials BuildingToUpgrade MagicalConstruction:b BuildMenuDrawOffset:p HumanDoor:p AnimalDoor:r AnimalDoorOpenDuration:f AnimalDoorOpenSound AnimalDoorCloseDuration:f AnimalDoorCloseSound NonInstancedIndoorLocation IndoorMap IndoorMapType MaxOccupants:i ValidOccupantTypes AllowAnimalPregnancy:b IndoorItemMoves IndoorItems AddMailOnBuild Metadata ModData HayCapacity:i Chests DefaultAction AdditionalTilePropertyRadius:i AllowsFlooringUnderneath:b ActionTiles TileProperties ItemConversions DrawLayers CustomFields
+Buildings.BuildingDrawLayer Id Texture SourceRect:r DrawPosition:v DrawInBackground:b SortTileOffset:f OnlyDrawIfChestHasContents FrameDuration:i FrameCount:i FramesPerRow:i AnimalDoorOffset:p
+Buildings.BuildingItemConversion Id RequiredTags RequiredCount:i MaxDailyConversions:i SourceChest DestinationChest ProducedItems
+Buildings.BuildingMaterial ItemId Amount:i
+Buildings.BuildingPlacementTile TileArea:r OnlyNeedsToBePassable:b
+Buildings.BuildingSkin Id Name NameForGeneralType Description Texture Condition BuildDays:?i BuildCost:?i BuildMaterials ShowAsSeparateConstructionEntry:b Metadata
+Buildings.BuildingTileProperty Id Name Value Layer TileArea:r
+Buildings.IndoorItemAdd Id ItemId Tile:p Indestructible:b ClearTile:b
+Buildings.IndoorItemMove Id Source:p Destination:p Size:p UnlessItemId
+Bundles.BundleData Name Index:i Sprite Color Items Pick:i RequiredItems:i Reward
+Bundles.BundleSetData Id Bundles
+Bundles.RandomBundleData AreaName Keys BundleSets Bundles
+Characters.CharacterAppearanceData Id Condition Season:?i Indoors:b Outdoors:b Portrait Sprite IsIslandAttire:b Precedence:i Weight:i
+Characters.CharacterData DisplayName BirthSeason:?i BirthDay:i HomeRegion Language:i Gender:i Age:i Manner:i SocialAnxiety:i Optimism:i IsDarkSkinned:b CanBeRomanced:b LoveInterest Calendar:i SocialTab:i CanSocialize CanReceiveGifts:b CanGreetNearbyCharacters:b CanCommentOnPurchasedShopItems:?b CanVisitIsland IntroductionsQuest:?b ItemDeliveryQuests PerfectionScore:b EndSlideShow:i SpouseAdopts SpouseWantsChildren SpouseGiftJealousy SpouseGiftJealousyFriendshipChange:i SpouseRoom SpousePatio SpouseFloors SpouseWallpapers DumpsterDiveFriendshipEffect:i DumpsterDiveEmote:?i FriendsAndFamily FlowerDanceCanDance:?b WinterStarGifts WinterStarParticipant UnlockConditions SpawnIfMissing:b Home TextureName Appearance MugShotSourceRect:?r Size:p Breather:b BreathChestRect:?r BreathChestPosition:?p Shadow EmoteOffset:p ShakePortraits KissSpriteIndex:i KissSpriteFacingRight:b HiddenProfileEmoteSound HiddenProfileEmoteDuration:i HiddenProfileEmoteStartFrame:i HiddenProfileEmoteFrameCount:i HiddenProfileEmoteFrameDuration:f FormerCharacterNames FestivalVanillaActorIndex:i CustomFields
+Characters.CharacterHomeData Id Condition Location Tile:p Direction
+Characters.CharacterShadowData Visible:b Offset:p Scale:f
+Characters.CharacterSpousePatioData MapAsset MapSourceRect:r SpriteAnimationFrames SpriteAnimationPixelOffset:p
+Characters.CharacterSpouseRoomData MapAsset MapSourceRect:r
+Crafting.TailorItemRecipe Id FirstItemTags SecondItemTags SpendRightItem:b CraftedItemId CraftedItemIds CraftedItemIdFeminine
+Crops.CropData Seasons DaysInPhase RegrowDays:i IsRaised:b IsPaddyCrop:b NeedsWatering:b PlantableLocationRules HarvestItemId HarvestMinStack:i HarvestMaxStack:i HarvestMaxIncreasePerFarmingLevel:f ExtraHarvestChance:d HarvestMethod:i HarvestMinQuality:i HarvestMaxQuality:?i TintColors Texture SpriteIndex:i CountForMonoculture:b CountForPolyculture:b CustomFields
+FarmAnimals.AlternatePurchaseAnimals Id Condition AnimalIds
+FarmAnimals.FarmAnimalData DisplayName House Gender:i PurchasePrice:i SellPrice:i ShopTexture ShopSourceRect:r ShopDisplayName ShopDescription ShopMissingBuildingDescription RequiredBuilding UnlockCondition AlternatePurchaseTypes EggItemIds IncubationTime:i IncubatorParentSheetOffset:i BirthText DaysToMature:i CanGetPregnant:b DaysToProduce:i HarvestType:i HarvestTool ProduceItemIds DeluxeProduceItemIds ProduceOnMature:b FriendshipForFasterProduce:i DeluxeProduceMinimumFriendship:i DeluxeProduceCareDivisor:f DeluxeProduceLuckMultiplier:f CanEatGoldenCrackers:b ProfessionForHappinessBoost:i ProfessionForQualityBoost:i ProfessionForFasterProduce:i Sound BabySound Texture HarvestedTexture BabyTexture UseFlippedRightForLeft:b SpriteWidth:i SpriteHeight:i UseDoubleUniqueAnimationFrames:b SleepFrame:i EmoteOffset:p SwimOffset:p Skins ShadowWhenBabySwims ShadowWhenBaby ShadowWhenAdultSwims ShadowWhenAdult Shadow CanSwim:b BabiesFollowAdults:b GrassEatAmount:i HappinessDrain:i UpDownPetHitboxTileSize:v LeftRightPetHitboxTileSize:v BabyUpDownPetHitboxTileSize:v BabyLeftRightPetHitboxTileSize:v StatToIncrementOnProduce ShowInSummitCredits:b CustomFields
+FarmAnimals.FarmAnimalProduce Id Condition MinimumFriendship:i ItemId
+FarmAnimals.FarmAnimalShadowData Visible:b Offset:?p Scale:?f
+FarmAnimals.FarmAnimalSkin Id Weight:f Texture HarvestedTexture BabyTexture
+Fences.FenceData Health:i RepairHealthAdjustmentMinimum:f RepairHealthAdjustmentMaximum:f Texture PlacementSound RemovalSound RemovalToolIds RemovalToolTypes RemovalDebrisType:i HeldObjectDrawOffset:v LeftEndHeldObjectDrawX:f RightEndHeldObjectDrawX:f
+FishPonds.FishPondData Id RequiredTags Precedence:i MaxPopulation:i SpawnTime:i BaseMinProduceChance:f BaseMaxProduceChance:f WaterColor ProducedItems PopulationGates CustomFields
+FishPonds.FishPondReward<GenericSpawnItemDataWithCondition RequiredPopulation:i Chance:f Precedence:i
+FishPonds.FishPondWaterColor Id Color MinPopulation:i MinUnlockedPopulationGate:i Condition
+FloorsAndPaths.FloorPathData Id ItemId Texture Corner:p WinterTexture WinterCorner:p PlacementSound RemovalSound RemovalDebrisType:i FootstepSound ConnectType:i ShadowType:i CornerSize:i FarmSpeedBuff:f
+FruitTrees.FruitTreeData DisplayName Seasons Fruit Texture TextureSpriteRow:i CustomFields PlantableLocationRules
+FruitTrees.FruitTreeFruitData<GenericSpawnItemDataWithCondition Season:?i Chance:f
+GarbageCans.GarbageCanData DefaultBaseChance:f BeforeAll AfterAll GarbageCans
+GarbageCans.GarbageCanEntryData BaseChance:f Items CustomFields
+GarbageCans.GarbageCanItemData<GenericSpawnItemDataWithCondition IgnoreBaseChance:b IsMegaSuccess:b IsDoubleMegaSuccess:b AddToInventoryDirectly:b CreateMultipleDebris:b
+GenericSpawnItemData Id ItemId RandomItemId MaxItems:?i MinStack:i MaxStack:i Quality:i ObjectInternalName ObjectDisplayName ObjectColor ToolUpgradeLevel:i IsRecipe:b StackModifiers StackModifierMode:i QualityModifiers QualityModifierMode:i ModData PerItemCondition
+GenericSpawnItemDataWithCondition<GenericSpawnItemData Condition
+GiantCrops.GiantCropData FromItemId HarvestItems Texture TexturePosition:p TileSize:p Health:i Chance:f Condition CustomFields
+GiantCrops.GiantCropHarvestItemData<GenericSpawnItemDataWithCondition Chance:f ForShavingEnchantment:?b ScaledMinStackWhenShaving:?i ScaledMaxStackWhenShaving:?i
+HomeRenovations.HomeRenovation TextStrings AnimationType CheckForObstructions:b Price:i RoomId Requirements RenovateActions RectGroups SpecialRect CustomFields
+HomeRenovations.Rect X:i Y:i Width:i Height:i
+HomeRenovations.RectGroup Rects
+HomeRenovations.RenovationValue Type Key Value
+IncomingPhoneCallData TriggerCondition RingCondition FromNpc FromPortrait FromDisplayName Dialogue IgnoreBaseChance:b SimpleDialogueSplitBy MaxCalls:i CustomFields
+JukeboxTrackData Name Available:?b AlternativeTrackIds
+LocationContexts.LocationContextData SeasonOverride:?i DefaultMusic DefaultMusicCondition DefaultMusicDelayOneScreen:b Music DayAmbience NightAmbience PlayRandomAmbientSounds:b AllowRainTotem:b RainTotemAffectsContext WeatherConditions CopyWeatherFromLocation ReviveLocations MaxPassOutCost:i PassOutMail PassOutLocations CustomFields
+LocationContexts.PassOutMailData Id Condition Mail MaxPassOutCost:i SkipRandomSelection:b
+LocationContexts.ReviveLocation Id Condition Location Position:p
+LocationContexts.WeatherCondition Id Condition Weather
+Locations.ArtifactSpotDropData<GenericSpawnItemDataWithCondition Chance:d ApplyGenerousEnchantment:b OneDebrisPerDrop:b Precedence:i ContinueOnDrop:b
+Locations.CreateLocationData MapPath Type AlwaysActive:b
+Locations.FishAreaData DisplayName Position:?r CrabPotFishTypes CrabPotJunkChance:f
+Locations.LocationData DisplayName DefaultArrivalTile:?p ExcludeFromNpcPathfinding:b CreateOnLoad FormerLocationNames CanPlantHere:?b CanHaveGreenRainSpawns:b ArtifactSpots FishAreas Fish Forage MinDailyWeeds:i MaxDailyWeeds:i FirstDayWeedMultiplier:i MinDailyForageSpawn:i MaxDailyForageSpawn:i MaxSpawnedForageAtOnce:i ChanceForClay:d Music MusicDefault MusicContext:i MusicIgnoredInRain:b MusicIgnoredInSpring:b MusicIgnoredInSummer:b MusicIgnoredInFall:b MusicIgnoredInFallDebris:b MusicIgnoredInWinter:b MusicIsTownTheme:b CustomFields
+Locations.LocationMusicData Id Track Condition
+Locations.SpawnFishData<GenericSpawnItemDataWithCondition Chance:f Season:?i FishAreaId BobberPosition:?r PlayerPosition:?r MinFishingLevel:i MinDistanceFromShore:i MaxDistanceFromShore:i ApplyDailyLuck:b CuriosityLureBuff:f SpecificBaitBuff:f SpecificBaitMultiplier:f CatchLimit:i CanUseTrainingRod:?b IsBossFish:b SetFlagOnCatch RequireMagicBait:b Precedence:i IgnoreFishDataRequirements:b CanBeInherited:b ChanceModifiers ChanceModifierMode:i ChanceBoostPerLuckLevel:f UseFishCaughtSeededRandom:b
+Locations.SpawnForageData<GenericSpawnItemDataWithCondition Chance:d Season:?i
+LostItem Id ItemId RequireMailReceived RequireEventSeen
+Machines.MachineData HasInput:b HasOutput:b InteractMethod OutputRules AdditionalConsumedItems PreventTimePass ReadyTimeModifiers ReadyTimeModifierMode:i InvalidItemMessage InvalidItemMessageCondition InvalidCountMessage LoadEffects WorkingEffects WorkingEffectChance:f AllowLoadWhenFull:b WobbleWhileWorking:b LightWhileWorking ShowNextIndexWhileWorking:b ShowNextIndexWhenReady:b AllowFairyDust:b IsIncubator:b OnlyCompleteOvernight:b ClearContentsOvernightCondition StatsToIncrementWhenLoaded StatsToIncrementWhenHarvested ExperienceGainOnHarvest CustomFields
+Machines.MachineEffects Id Condition Sounds Interval:i Frames ShakeDuration:i TemporarySprites
+Machines.MachineItemAdditionalConsumedItems ItemId RequiredCount:i InvalidCountMessage
+Machines.MachineItemOutput<GenericSpawnItemDataWithCondition OutputMethod CopyColor:b CopyPrice:b CopyQuality:b PreserveType PreserveId IncrementMachineParentSheetIndex:i PriceModifiers PriceModifierMode:i CustomData
+Machines.MachineLight Radius:f Color
+Machines.MachineOutputRule Id Triggers UseFirstValidOutput:b OutputItem MinutesUntilReady:i DaysUntilReady:i InvalidCountMessage RecalculateOnCollect:b
+Machines.MachineOutputTriggerRule Id Trigger:i RequiredItemId RequiredTags RequiredCount:i Condition
+Machines.MachineSoundData Id Delay:i
+MakeoverOutfits.MakeoverItem Id ItemId Color Gender:?i
+MakeoverOutfits.MakeoverOutfit Id OutfitParts Gender:?i
+MannequinData DisplayName Description Texture FarmerTexture SheetIndex:i DisplaysClothingAsMale:b Cursed:b CustomFields
+Minecarts.MinecartDestinationData Id DisplayName Condition Price:i BuyTicketMessage TargetLocation TargetTile:p TargetDirection CustomFields
+Minecarts.MinecartNetworkData UnlockCondition LockedMessage ChooseDestinationMessage BuyTicketMessage Destinations
+ModFarmType Id TooltipStringPath MapName IconTexture WorldMapTexture SpawnMonstersByDefault:b ModData CustomFields
+ModLanguage Id LanguageCode ButtonTexture UseLatinFont:b FontFile FontPixelZoom:f FontApplyYOffset:b SmallFontLineSpacing:i UseGenderedCharacterTranslations:b NumberComma TimeFormat ClockTimeFormat ClockDateFormat CustomFields
+ModWallpaperOrFlooring Id Texture IsFlooring:b Count:i
+MonsterSlayerQuestData DisplayName Targets Count:i RewardItemId RewardItemPrice:i RewardDialogue RewardDialogueFlag RewardFlag RewardFlagAll RewardMail RewardMailAll CustomFields
+Movies.CharacterResponse ResponsePoint Script Text
+Movies.ConcessionItemData Id Name DisplayName Description Price:i Texture SpriteIndex:i ItemTags
+Movies.ConcessionTaste Name LovedTags LikedTags DislikedTags
+Movies.MovieCharacterReaction NPCName Reactions
+Movies.MovieCranePrizeData<GenericSpawnItemDataWithCondition Rarity:i
+Movies.MovieData Id Seasons YearModulus:?i YearRemainder:?i Texture SheetIndex:i Title Description Tags CranePrizes ClearDefaultCranePrizeGroups Scenes CustomFields
+Movies.MovieReaction Tag Response Whitelist SpecialResponses Id
+Movies.MovieScene Image:i Music Sound MessageDelay:i Script Text Shake:b ResponsePoint Id
+Movies.SpecialResponses BeforeMovie DuringMovie AfterMovie
+Museum.MuseumDonationRequirement Tag Count:i
+Museum.MuseumRewards TargetContextTags RewardItemId RewardItemCount:i RewardItemIsSpecial:b RewardItemIsRecipe:b RewardActions FlagOnCompletion:b CustomFields
+Objects.ObjectBuffData Id BuffId IconTexture IconSpriteIndex:i Duration:i IsDebuff:b GlowColor CustomAttributes CustomFields
+Objects.ObjectData Name DisplayName Description Type Category:i Price:i Texture SpriteIndex:i ColorOverlayFromNextIndex:b Edibility:i IsDrink:b Buffs GeodeDropsDefaultItems:b GeodeDrops ArtifactSpotChances CanBeGivenAsGift:b CanBeTrashed:b ExcludeFromFishingCollection:b ExcludeFromShippingCollection:b ExcludeFromRandomSale:b ContextTags CustomFields
+Objects.ObjectGeodeDropData<GenericSpawnItemDataWithCondition Chance:d SetFlagOnPickup Precedence:i
+Pants.PantsData Name DisplayName Description Price:i Texture SpriteIndex:i DefaultColor CanBeDyed:b IsPrismatic:b CanChooseDuringCharacterCustomization:b CustomFields
+PassiveFestivalData DisplayName Condition ShowOnCalendar:b Season:i StartDay:i EndDay:i StartTime:i StartMessage OnlyShowMessageOnFirstDay:b MapReplacements DailySetupMethod CleanupMethod CustomFields
+Pets.PetAnimationFrame Frame:i Duration:i HitGround:b Jump:b Sound SoundRangeFromBorder:i SoundRange:i SoundIsVoice:b
+Pets.PetBehavior Id IsSideBehavior:b RandomizeDirection:b Direction WalkInDirection:b MoveSpeed:i SoundOnStart SoundRangeFromBorder:i SoundRange:i SoundIsVoice:b Shake:i Animation LoopMode:i AnimationMinimumLoops:i AnimationMaximumLoops:i AnimationEndBehaviorChanges Duration:i MinimumDuration:i MaximumDuration:i TimeoutBehaviorChanges PlayerNearbyBehaviorChanges RandomBehaviorChangeChance:f RandomBehaviorChanges JumpLandBehaviorChanges
+Pets.PetBehaviorChanges Weight:f OutsideOnly:b UpBehavior DownBehavior LeftBehavior RightBehavior Behavior
+Pets.PetBreed Id Texture IconTexture IconSourceRect:r CanBeChosenAtStart:b CanBeAdoptedFromMarnie:b AdoptionPrice:i BarkOverride VoicePitch:f
+Pets.PetData DisplayName BarkSound ContentSound RepeatContentSoundAfter:i EmoteOffset:p EventOffset:p AdoptionEventLocation AdoptionEventId SummitPerfectionEvent MoveSpeed:i SleepOnBedChance:f SleepNearBedChance:f SleepOnRugChance:f Behaviors GiftChance:f Gifts Breeds CustomFields
+Pets.PetGift<GenericSpawnItemDataWithCondition MinimumFriendshipThreshold:i Weight:f
+Pets.PetSummitPerfectionEventData SourceRect:r AnimationLength:i Flipped:b Motion:v PingPong:b
+PlantableRule Id Condition PlantedIn:i Result:i DeniedMessage
+Powers.PowersData DisplayName Description TexturePath TexturePosition:p UnlockedCondition CustomFields
+QuantityModifier Id Condition Modification:i Amount:f RandomAmount
+Shirts.ShirtData Name DisplayName Description Price:i Texture SpriteIndex:i DefaultColor CanBeDyed:b IsPrismatic:b HasSleeves:b CanChooseDuringCharacterCustomization:b CustomFields
+Shops.ShopData Currency:i StackSizeVisibility:?i OpenSound PurchaseSound PurchaseRepeatSound ApplyProfitMargins:?b PriceModifiers PriceModifierMode:i Owners VisualTheme SalableItemTags Items CustomFields
+Shops.ShopDialogueData Id Condition Dialogue RandomDialogue
+Shops.ShopItemData<GenericSpawnItemDataWithCondition TradeItemId TradeItemAmount:i Price:i ApplyProfitMargins:?b AvailableStock:i AvailableStockLimit:i AvoidRepeat:b UseObjectDataPrice:b IgnoreShopPriceModifiers:b PriceModifiers PriceModifierMode:i AvailableStockModifiers AvailableStockModifierMode:i ActionsOnPurchase CustomFields
+Shops.ShopOwnerData Id Name Condition Portrait Dialogues RandomizeDialogueOnOpen:b ClosedMessage
+Shops.ShopThemeData Condition WindowBorderTexture WindowBorderSourceRect:?r PortraitBackgroundTexture PortraitBackgroundSourceRect:?r DialogueBackgroundTexture DialogueBackgroundSourceRect:?r DialogueColor DialogueShadowColor ItemRowBackgroundTexture ItemRowBackgroundSourceRect:?r ItemRowBackgroundHoverColor ItemRowTextColor ItemIconBackgroundTexture ItemIconBackgroundSourceRect:?r ScrollUpTexture ScrollUpSourceRect:?r ScrollDownTexture ScrollDownSourceRect:?r ScrollBarFrontTexture ScrollBarFrontSourceRect:?r ScrollBarBackTexture ScrollBarBackSourceRect:?r
+SpecialOrders.RandomizedElement Name Values
+SpecialOrders.RandomizedElementItem RequiredTags Value
+SpecialOrders.SpecialOrderData Name Requester Duration:i Repeatable:b RequiredTags Condition OrderType SpecialRule Text ItemToRemoveOnEnd MailToRemoveOnEnd RandomizedElements Objectives Rewards CustomFields
+SpecialOrders.SpecialOrderObjectiveData Type Text RequiredCount Data
+SpecialOrders.SpecialOrderRewardData Type Data
+StatIncrement Id RequiredItemId RequiredTags StatName
+TemporaryAnimatedSpriteDefinition Id Condition Texture SourceRect:r Interval:f Frames:i Loops:i PositionOffset:v Flicker:b Flip:b SortOffset:f AlphaFade:f Scale:f ScaleChange:f Rotation:f RotationChange:f Color
+Tools.ToolData ClassName Name AttachmentSlots:i SalePrice:i DisplayName Description Texture SpriteIndex:i MenuSpriteIndex:i UpgradeLevel:i ConventionalUpgradeFrom UpgradeFrom CanBeLostOnDeath:b SetProperties ModData CustomFields
+Tools.ToolUpgradeData Condition Price:i RequireToolId TradeItemId TradeItemAmount:i
+TriggerActionData Id Trigger Condition SkipPermanentlyCondition HostOnly:b Action Actions CustomFields MarkActionApplied:b
+TrinketData DisplayName Description Texture SheetIndex:i TrinketEffectClass DropsNaturally:b CanBeReforged:b CustomFields ModData
+Weapons.WeaponData Name DisplayName Description MinDamage:i MaxDamage:i Knockback:f Speed:i Precision:i Defense:i Type:i MineBaseLevel:i MineMinLevel:i AreaOfEffect:i CritChance:f CritMultiplier:f CanBeLostOnDeath:b Texture SpriteIndex:i Projectiles CustomFields
+Weapons.WeaponProjectile Id Damage:i Explodes:b Bounces:i MaxDistance:i Velocity:i RotationVelocity:i TailLength:i FireSound BounceSound CollisionSound MinAngleOffset:f MaxAngleOffset:f SpriteIndex:i Item
+Weddings.WeddingAttendeeData Id Condition Setup Celebration IgnoreUnlockConditions:b
+Weddings.WeddingData EventScript Attendees
+WildTrees.WildTreeChopItemData<WildTrees.WildTreeItemData MinSize:?i MaxSize:?i ForStump:?b
+WildTrees.WildTreeData Textures SeedItemId SeedPlantable:b GrowthChance:f FertilizedGrowthChance:f SeedSpreadChance:f SeedOnShakeChance:f SeedOnChopChance:f DropWoodOnChop:b DropHardwoodOnLumberChop:b IsLeafy:b IsLeafyInWinter:b IsLeafyInFall:b PlantableLocationRules GrowsInWinter:b IsStumpDuringWinter:b AllowWoodpeckers:b UseAlternateSpriteWhenNotShaken:b UseAlternateSpriteWhenSeedReady:b DebrisColor SeedDropItems ChopItems TapItems ShakeItems CustomFields GrowsMoss:b
+WildTrees.WildTreeItemData<GenericSpawnItemDataWithCondition Season:?i Chance:f
+WildTrees.WildTreeSeedDropItemData<WildTrees.WildTreeItemData ContinueOnDrop:b
+WildTrees.WildTreeTapItemData<WildTrees.WildTreeItemData PreviousItemId DaysUntilReady:i DaysUntilReadyModifiers DaysUntilReadyModifierMode:i
+WildTrees.WildTreeTextureData Condition Season:?i Texture
+WorldMaps.WorldMapAreaData Id Condition PixelArea:r ScrollText Textures Tooltips WorldPositions CustomFields
+WorldMaps.WorldMapAreaPositionData Id Condition LocationContext LocationName LocationNames TileArea:r ExtendedTileArea:?r MapPixelArea:r ScrollText ScrollTextZones
+WorldMaps.WorldMapAreaPositionScrollTextZoneData Id TileArea:r ScrollText
+WorldMaps.WorldMapRegionData BaseTexture MapNeighborIdAliases MapAreas
+WorldMaps.WorldMapTextureData Id Condition Texture SourceRect:r MapPixelArea:r
+WorldMaps.WorldMapTooltipData Id Condition KnownCondition PixelArea:r Text LeftNeighbor RightNeighbor UpNeighbor DownNeighbor
