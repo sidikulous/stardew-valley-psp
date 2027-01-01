@@ -8,6 +8,36 @@ An unofficial port of **Stardew Valley 1.6.15** to the Sony PSP: the complete si
 
 > This is a fan project. It is not made, supported or endorsed by ConcernedApe. Stardew Valley and all its content belong to ConcernedApe. Please [buy the game](https://www.stardewvalley.net).
 
+**On this page:** [What is in the game](#what-is-in-the-game) · [Languages](#languages) · [Download](#download) · [Make the game](#make-the-game) · [Farm from the PC](#bring-a-farm-from-the-pc) · [Mods](#mods) · [Questions](#questions) · [Controls](#controls) · [Report a problem](#report-a-problem)
+
+## What is in the game
+
+Everything that one player can do in version 1.6.15 on the PC, with the same rules, prices and texts.
+
+| Subject | What you get |
+|---|---|
+| **Farm** | All 8 farm types: Standard, Riverland, Forest, Hill-top, Wilderness, Four Corners, Beach and Meadowlands. All crops, trees, farm animals, pets and buildings, and the horse |
+| **Home** | House upgrades, the kitchen, the cellar, furniture, wallpaper, clothes and tailoring |
+| **People** | All villagers with their daily routines, gifts, heart events and quests. Dating, marriage, children and divorce |
+| **Festivals** | All 8 yearly festivals, and also the Night Market, the Desert Festival, the Trout Derby and SquidFest |
+| **Places** | The Community Center or Joja, the museum, the Mines, the Skull Cavern, the desert, the movie theater, the casino, Ginger Island and the volcano |
+| **Fishing and fighting** | All fish, rods, bait and tackle. All weapons, monsters, rings and the forge |
+| **Crafting** | All machines, crafting recipes and cooking recipes |
+| **Mini-games** | Journey of the Prairie King, Junimo Kart, darts, the crane game and the games of the casino and the fair |
+| **Long-term goals** | All 39 achievements of the in-game list, the collections, mastery, perfection and the ending |
+| **Saves** | Many farms at the same time, and [farms from your PC](#bring-a-farm-from-the-pc) |
+| **Extras** | A [Mods page](#mods) with optional features |
+
+**Not included:** multiplayer, and mods for the PC version.
+
+### Languages
+
+The game has all 12 languages of the PC version:
+
+English, German, Spanish, French, Italian, Portuguese, Hungarian, Russian, Turkish, Japanese, Korean and Chinese.
+
+To change the language, select the language button on the title screen. The converter and the Mods page are in English.
+
 ## Download
 
 Get the file for your computer from the [latest release](https://github.com/sidikulous/stardew-valley-psp/releases/latest). It needs no other programs.
@@ -48,7 +78,7 @@ You need:
 
 - Stardew Valley **1.6.15** for the PC from Steam or GOG, without mods that replace game files. Mods in the `Mods` folder of SMAPI are not a problem.
 - 2 GB of free space on the computer, and 350 MB on the memory stick of the PSP
-- A PSP with custom firmware, for example ARK-4, or the emulator PPSSPP
+- A PSP with custom firmware, for example ARK-4, or the emulator PPSSPP. Turn on the extra memory in the settings of the custom firmware
 
 1. Open the converter.
 2. Select the folder of Stardew Valley. In Steam, right-click the game and select Manage > Browse local files to see where it is. The converter checks the version and the files.
@@ -57,7 +87,7 @@ You need:
 5. Copy the new folder `Stardew Valley` to `PSP/GAME` on the memory stick of your PSP.
 6. On the PSP, select Game > Memory Stick > Stardew Valley.
 
-For PPSSPP, open `EBOOT.PBP` in the new folder.
+For PPSSPP, open `EBOOT.PBP` in the new folder. In the settings of PPSSPP, set System > PSP model to PSP-2000/3000.
 
 **New version later?** Run the new converter with the same folder for the result, then copy the files that it names. Your saved games stay.
 
@@ -79,17 +109,106 @@ Your save on the PC is not changed, and your other farms on the PSP stay as they
 
 Settings such as volume and controls stay as they are on the PSP. It is not possible to bring a farm back to the PC.
 
+## Mods
+
+You cannot install mods for the PC version. But the most popular ideas are built in, and you need no other files for them.
+
+**To turn them on:** open the game menu, go to the **Mods** page with L and R, and select **Use mods**. Then select the features that you want. All of them are off at the start. You can change them at any time, and your farm stays safe if you turn them off again.
+
+**Mines**
+
+| Feature | What it does |
+|---|---|
+| Mark stones that hide a ladder | A green frame shows the stones with a ladder below them |
+| Choose the floor at the Skull Cavern door | You can start at every fifth floor that you have already reached |
+
+**Fishing**
+
+| Feature | What it does |
+|---|---|
+| Skip the fishing game | You catch the fish without the mini-game |
+| Fish bite at once | No waiting after the cast |
+| Keep fishing after the first cast | The farmer casts again and again until you press a button |
+| Always a treasure chest | Each catch has a treasure chest |
+| Bait and tackle last forever | They are not used up |
+
+**Time and farm**
+
+| Feature | What it does |
+|---|---|
+| Clock | Time runs at half speed, quarter speed or double speed, or it stops |
+| Trees grow up in one night | Trees and fruit trees are fully grown on the next morning |
+| Faster eating, chests and geodes | These animations are four times as fast |
+| Show villagers on the map | You see where everybody is |
+| Call the horse without a flute | Your horse comes when you call it from the Mods page |
+
+**Animals and farm**
+
+| Feature | What it does |
+|---|---|
+| Mark animals that need care | A bubble shows which animals you can still pet, milk or shear |
+| Gates open and close by themselves | You walk through without pressing a button |
+| Barn and coop doors work by themselves | They open in the morning and close in the evening when all animals are inside |
+| The scythe harvests every crop | Also the crops that you normally pick by hand |
+| Fences last forever | They do not break |
+| Friendship never drops by itself | It does not matter if you miss a day with a villager or an animal |
+
+**Information**
+
+| Feature | What it does |
+|---|---|
+| Show favorite gifts | You see what a villager loves, on the Social page and in the calendar |
+| Show sell prices | You see what an item brings when you sell it |
+| Show experience bars | You see how far you are from the next skill level |
+
+**Cheats**
+
+| Feature | What it does |
+|---|---|
+| Health, energy, watering can | They never go down |
+| One hit beats a monster | Every monster, with one hit |
+| Walking speed | You walk faster |
+| Get items | Take what you want from a list of more than 2000 items |
+| Travel | Go directly to a place that is already open in your game |
+| Gold, full health and energy, luck, rain | Add 10,000 gold, fill up health and energy, get the best luck for today, or make it rain tomorrow |
+
 ## Questions
+
+**Before you start**
 
 | Question | Answer |
 |---|---|
-| Which PSP models work? | The game is tested on a PSP-3000. The PSP-2000, PSP Go and PSP Street have the same amount of memory, so they should work in the same way. A PSP-1000 has half the memory. Support for it is experimental: the game passes all tests in an emulator with this memory size, but nobody has tried it on a real PSP-1000 yet. Reports from other models are welcome. |
-| Can I use my saved games from the PC? | Yes, farms from version 1.6. See [Bring a farm from the PC](#bring-a-farm-from-the-pc). Farms from the PSP cannot go back to the PC. |
+| Is it free? | Yes. You only need your own copy of Stardew Valley for the PC. |
+| Can I download the finished game? | No. It would contain the files of Stardew Valley, and we may not share them. The converter makes it on your computer. |
+| Which copy of the game do I need? | Version 1.6.15 for Windows, Mac or Linux, from Steam or GOG. Copies for phones and consoles do not work. |
+| Which PSP models work? | The game is tested on a PSP-3000. The PSP-2000, PSP Go and PSP Street have the same amount of memory, so they should work in the same way. A PSP-1000 has half the memory. Support for it is experimental: the game passes its tests in an emulator with this memory size, but nobody has tried it on a real PSP-1000 yet. Reports from other models are welcome. |
+| Do I need custom firmware? | Yes, for example ARK-4. A PSP with the original firmware cannot start the game. |
+| Does it work on a PS Vita? | Nobody has tested it yet. |
+| Can I play it without a PSP? | Yes, in the emulator PPSSPP. |
+| How much space does it need? | 350 MB on the memory stick, and 2 GB on the computer during the conversion. |
+| Does it need the internet? | No. You only need it to download the converter. |
+
+**The game**
+
+| Question | Answer |
+|---|---|
+| How fast does it run? | On a PSP-3000, it runs at 60 frames per second most of the time. |
+| Which languages does it have? | English, German, Spanish, French, Italian, Portuguese, Hungarian, Russian, Turkish, Japanese, Korean and Chinese. |
+| Is it the complete game? | Yes, all of the single-player game. See [What is in the game](#what-is-in-the-game). |
 | Is there multiplayer? | No. |
-| Which languages does it have? | All 12 languages of the game. |
-| Can I use mods? | PC mods do not work. The game menu has a Mods page with some optional features. They are off at the start. |
+| Can I use mods? | PC mods do not work. The game has its own [Mods page](#mods). |
+| Can I use my saved games from the PC? | Yes, farms from version 1.6. See [Bring a farm from the PC](#bring-a-farm-from-the-pc). Farms from the PSP cannot go back to the PC. |
+| Where are my saved games? | In `PSP/SAVEDATA` on the memory stick. The names of their folders start with `SDWV`. Copy these folders to your computer to have a backup. |
+| How do I update the game? | Run the new converter with the same folder for the result, then copy the files that it names. Your saved games stay. |
+
+**If something does not work**
+
+| Problem | Answer |
+|---|---|
 | The converter says that game files are different. | A mod replaced them, or the version is not 1.6.15. On Steam, open the game's Properties > Installed Files and select Verify integrity. |
 | The converter does not start, or stops with an error. | Select **Show details** and [open an issue](https://github.com/sidikulous/stardew-valley-psp/issues/new/choose) with this text. |
+| The PSP shows a black screen when the game starts. | Turn off the plugins of the custom firmware. Then turn them on again one at a time to find the cause. |
+| Something in the game is wrong. | See [Report a problem](#report-a-problem). |
 
 ## Controls
 
