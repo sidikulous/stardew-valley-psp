@@ -47,7 +47,7 @@ Download the converter only from this page. Its source code is in this repositor
 You need:
 
 - Stardew Valley **1.6.15** for the PC from Steam or GOG, without mods that replace game files. Mods in the `Mods` folder of SMAPI are not a problem.
-- 2 GB of free space on the computer, and 400 MB on the memory stick of the PSP
+- 2 GB of free space on the computer, and 350 MB on the memory stick of the PSP
 - A PSP with custom firmware, for example ARK-4, or the emulator PPSSPP
 
 1. Open the converter.
@@ -119,6 +119,7 @@ This repository contains the source code of the converter. It is written in Pyth
 | `tools/convert.py` | The checks, the steps of the conversion and the command line |
 | `tools/unpack/` | Reads the files of the game |
 | `tools/pack/`, `tools/sfx/` | Convert pictures, maps, texts, sounds and music |
+| `tools/lame/` | The MP3 encoder LAME, for the songs |
 | `tools/pcsave/` | Converts a farm of the PC version |
 
 To run it from the source code, install the packages in `tools/converter/requirements.txt` and a C compiler. Copy the folder `_internal/program` from a released converter, then start `python3 tools/convert.py GAME TARGET --program program`.
@@ -127,4 +128,4 @@ To run it from the source code, install the packages in `tools/converter/require
 
 The source code of the converter uses the [MIT License](LICENSE). The PSP program inside the released converter is free to use. You may not sell it. The licenses do not apply to Stardew Valley or to files converted from it. **Do not share your converted game.**
 
-The converter includes [Qt](https://www.qt.io) with PySide6 (LGPL 3), Python, Pillow and the font Pixelify Sans (OFL). The licenses are in the released converter.
+The converter includes [Qt](https://www.qt.io) with PySide6 (LGPL 3), [LAME](https://lame.sourceforge.io) 3.100 (LGPL 2, its source code is in `tools/lame/`), Python, Pillow and the font Pixelify Sans (OFL). The licenses are in the released converter.

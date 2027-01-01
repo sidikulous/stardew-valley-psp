@@ -9,20 +9,27 @@ tracks.bin: "TRK1", u16le cues, u16 curves, then
                s8 curve[4] (-1 none) }                      48 bytes; variants of one cue follow each other
   curve rows { u8 variable (0 Volume, 1 Frequency), parameter (0 volume in 1/100 dB, 3 filter Hz, 4 filter Q), points, pad;
                16 x { f32 at, value } }                     132 bytes (XACT RPC curves)
-<wave>.adp: 1024 bytes { "SADP", u32le samples, rate, block bytes }, then IMA ADPCM blocks of 1024 bytes; stereo waves (a u32le 2 after the block bytes) have a block of the middle (L + R) / 2, then one of the side (L - R) / 2, in turn. A block: s16 first
-  sample, u8 step index, pad, 2040 codes low nibble first (= WAV's IMA ADPCM; tools/unpack/sound.c).
+<wave>.mp3: songs. 1024 bytes { "SMP3", u32le samples, rate, slot bytes, channels }, then the MP3 frames of 128 kbit/s stereo, each in a slot of
+  418 bytes. The first two frames hold what comes before the song: a decoder starts there, and its output is thrown away.
+<wave>.adp: ambience and filtered cues. 1024 bytes { "SADP", u32le samples, rate, block bytes, channels }, then IMA ADPCM blocks of 1024 bytes; stereo
+  waves have a block of the middle (L + R) / 2, then one of the side (L - R) / 2, in turn. A block: s16 first sample, u8 step index, pad, 2040
+  codes low nibble first (= WAV's IMA ADPCM; tools/unpack/sound.c).
+  Bit 11 of the wave's number tells the two apart.
 Every cue of the bank's Music and Ambient categories is packed, plus the crickets of AmbientLocationSounds and whatever
 else the staged data asks for as music.
 A looping sound loops as a whole (no wave in the bank has an inner loop region); it is encoded with its own end in front,
-so that the first block starts in the state the last one leaves. Ambience and filtered cues keep 44100 Hz (rain and
-surf are mostly treble, and the filter is defined at the wave's own rate), songs are 22050 Hz."""
-import glob, json, os, re, struct, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+so that the first block starts in the state the last one leaves. Rain and surf are mostly treble, which MP3 keeps badly, and the
+filter needs the main processor anyway: so only the songs are MP3, which the PSP's Media Engine decodes."""
+import array, glob, json, os, re, struct, sys
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lame')]
 import xact
 import fast
+import mp3
 from xact import u8, u16, u32
 
 BLOCK, PER = 1024, 2041          # bytes, samples of one block
+RATE = 44100
+LEAD = 2                         # frames before a song
 VARS = {'Volume': 0, 'Frequency': 1}
 CATS = {2: 1, 4: 2, 5: 3}        # settings file order -> VOL_*
 
@@ -136,10 +143,34 @@ def jukebox(out, staging):
             f.write('\t'.join([k, '-' if t.get('Available') is None else str(int(t['Available'])), t['Name']] + (t.get('AlternativeTrackIds') or [])) + '\n')
 
 
-def encode(entry, n, loop, rate):
+def song(entry, n, loop):
+    """(samples, channels, slots) of one wave"""
+    src, pcm = entry[2], xact.samples(entry)
+    if entry[1] == 2: one = [array.array('h', pcm)[c::2][:n].tobytes() for c in (0, 1)]
+    else: one = [pcm[:2 * n]] * 2
+    silent = entry[1] == 1 or fast.peak(fast.mix(pcm, True)) <= 2
+    lead = LEAD * mp3.PER - mp3.DELAY
+    n, pad = len(one[0]) // 2, 2 * src // 10 if loop else 0         # a fifth of a second of its own on both sides
+    total, both = round(n * RATE / src), []
+    for pcm in one:
+        if loop:
+            ring = pcm * (pad // n + 1)
+            pcm = ring[len(ring) - 2 * pad:] + pcm + ring[:2 * pad]
+        pcm, at = fast.rate(pcm, src, RATE), round(pad * RATE / src) - lead
+        both.append(array.array('h', pcm[2 * at:] if loop else bytes(2 * lead) + pcm))
+    pcm = array.array('h', bytes(4 * len(both[0])))
+    pcm[::2], pcm[1::2] = both
+    need = LEAD - -total // mp3.PER
+    pcm = pcm.tobytes().ljust(4 * (need + 1) * mp3.PER, b'\0')
+    slots = mp3.frames(pcm)[:need]
+    assert len(slots) == need
+    return total, 1 if silent else 2, b''.join(f.ljust(mp3.SLOT, b'\0') for f in slots)
+
+
+def encode(entry, n, loop):
     """(samples, channels, blocks) of one wave"""
-    total, mid = signal(entry, n, loop, rate, False)
-    side = signal(entry, n, loop, rate, True) if entry[1] == 2 else None
+    total, mid = signal(entry, n, loop, RATE, False)
+    side = signal(entry, n, loop, RATE, True) if entry[1] == 2 else None
     if not side: return total, 1, mid
     return total, 2, b''.join(mid[i:i + BLOCK] + side[1][i:i + BLOCK] for i in range(0, len(mid), BLOCK))
 
@@ -186,18 +217,18 @@ def main(xact_dir, staging, out, part=0, parts=1):
                 if c not in used: used.append(c)
             n, ls, ll = size[bank][track]
             assert not loops or (ls == 0 and ll in (0, n)), '%s: an inner loop region' % cue
-            rate = 44100 if cat == 4 or mode else 22050
-            wave = bank << 12 | (rate == 44100) << 11 | (loops > 0) << 10 | track
-            files.setdefault(wave, (bank, track, n, loops > 0, rate))
+            music = cat != 4 and not mode
+            wave = bank << 12 | (not music) << 11 | (loops > 0) << 10 | track
+            files.setdefault(wave, (bank, track, n, loops > 0, music))
             rows.append(struct.pack('<32s3H2B2H4b', cue.encode(), wave, loops, round(glo * 4096), CATS.get(cat, 0) | (u8(b, o) & 0x10) << 3, mode, hz, q,
                                     *([used.index(c) for c in cv] + [-1] * 4)[:4]))
     total = secs = 0
     longest = sorted(files.items(), key=lambda f: (-f[1][2], f[0]))
-    for wave, (bank, track, n, loop, rate) in longest[part::parts]:
-        count, ch, body = encode(waves[bank][track], n, loop, rate)
-        with open(os.path.join(out, '%05d.adp' % wave), 'wb') as f:
-            f.write(struct.pack('<4s4I', b'SADP', count, rate, BLOCK, ch).ljust(BLOCK, b'\0') + body)
-        total += BLOCK + len(body); secs += count / rate
+    for wave, (bank, track, n, loop, music) in longest[part::parts]:
+        count, ch, body = (song if music else encode)(waves[bank][track], n, loop)
+        with open(os.path.join(out, '%05d.%s' % (wave, 'mp3' if music else 'adp')), 'wb') as f:
+            f.write((struct.pack('<4s4I', b'SMP3', count, RATE, mp3.SLOT, ch) if music else struct.pack('<4s4I', b'SADP', count, RATE, BLOCK, ch)).ljust(BLOCK, b'\0') + body)
+        total += BLOCK + len(body); secs += count / RATE
     print('%d waves, %.0f min, %.1f MB' % (len(longest[part::parts]), secs / 60, total / 1e6))
     if part: return
     places(out, staging)

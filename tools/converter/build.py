@@ -15,7 +15,7 @@ import convert, icon
 
 NAME = 'Stardew-Valley-PSP-Converter'
 VERSION = (HERE / 'VERSION').read_text(encoding='utf-8').strip()
-FOLDERS = 'unpack', 'pack', 'sfx', 'pcsave'
+FOLDERS = 'unpack', 'pack', 'sfx', 'lame', 'pcsave'
 NOT = '__pycache__', 'test', '*test.py', 'check.py', 'decode.py', 'tables.py', 'README.md'       # only for the development
 RUNTIME = 'https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-'       # starts an AppImage on each Linux system
 RUNTIMES = {'x86_64': '2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d', 'aarch64': '00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444'}
@@ -64,7 +64,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--program', type=Path, required=True); p.add_argument('--out', type=Path, default=convert.ROOT / 'dist/converter')
     a = p.parse_args()
-    import fast                                # makes the library, if it is not there
+    import mp3                                 # makes the two libraries, if they are not there
     out = a.out.resolve()
     work = out / 'work'
     shutil.rmtree(work, ignore_errors=True)
@@ -78,7 +78,7 @@ def main():
     program.mkdir()
     for n in convert.PROGRAM: shutil.copy(a.program / n, program)
     icon.draw(1024 if convert.MAC else 256).save(work / 'icon.png')
-    data = {tools: 'tools', program: 'program', HERE / 'VERSION': '.', HERE / 'pixelify.ttf': '.', HERE / 'pixelify-OFL.txt': 'licenses', convert.ROOT / 'LICENSE': 'licenses'}
+    data = {tools: 'tools', program: 'program', HERE / 'VERSION': '.', HERE / 'pixelify.ttf': '.', HERE / 'pixelify-OFL.txt': 'licenses', convert.ROOT / 'LICENSE': 'licenses', TOOLS / 'lame/COPYING': 'licenses/lame'}
     subprocess.run([sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--onedir', '--windowed', '--name', NAME, '--icon', str(work / 'icon.png'),
                     '--python-option', 'X utf8=1', '--paths', str(TOOLS), '--distpath', str(work / 'dist'), '--workpath', str(work / 'build'), '--specpath', str(work),
                     *(x for s, d in data.items() for x in ('--add-data', f'{s}{os.pathsep}{d}')), *(x for m in modules() for x in ('--hidden-import', m)),

@@ -1,19 +1,22 @@
-"""fast.c, sound.c and cells.c as a library: the parts of the conversion that are too slow in Python. The converter app brings it along, else gcc makes it at the first use."""
+"""fast.c, sound.c and cells.c as a library: the parts of the conversion that are too slow in Python. The converter app brings it along, else gcc makes it
+at the first use, as it does for tools/lame."""
 import ctypes, os, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SRC, LIB = [HERE / 'fast.c', HERE / 'sound.c', HERE / 'cells.c'], HERE / {'win32': 'libfast.dll', 'darwin': 'libfast.dylib'}.get(sys.platform, 'libfast.so')
 
 
-def build():
-    new = LIB.with_name(f'{LIB.name}.{os.getpid()}')              # several converters may start at once
-    subprocess.run(['gcc', '-O2', '-ffp-contract=off', '-shared', '-fPIC', '-fvisibility=hidden', '-o', str(new), *map(str, SRC), '-lm'] + ['-static'] * (sys.platform == 'win32'), check=True)
-    os.replace(new, LIB)
+def library(folder, name, src, flags):
+    """loads a library of C files, and makes it before if it is not there or too old"""
+    lib = folder / (name + {'win32': '.dll', 'darwin': '.dylib'}.get(sys.platform, '.so'))
+    if not getattr(sys, 'frozen', False) and not (lib.is_file() and lib.stat().st_mtime >= max(f.stat().st_mtime for f in src)):
+        new = lib.with_name(f'{lib.name}.{os.getpid()}')          # several converters may start at once
+        subprocess.run(['gcc', '-O2', '-ffp-contract=off', '-shared', '-fPIC', *flags, '-o', str(new), *map(str, src), '-lm'] + ['-static'] * (sys.platform == 'win32'), check=True)
+        os.replace(new, lib)
+    return ctypes.CDLL(str(lib))
 
 
-if not getattr(sys, 'frozen', False) and not (LIB.is_file() and LIB.stat().st_mtime >= max(f.stat().st_mtime for f in SRC)): build()
-FAST = ctypes.CDLL(str(LIB))
+FAST = library(HERE, 'libfast', [HERE / 'fast.c', HERE / 'sound.c', HERE / 'cells.c'], ['-fvisibility=hidden'])
 FAST.xnb_lzx.argtypes = ctypes.c_char_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_uint32
 FAST.xnb_plain_colours.argtypes = ctypes.c_char_p, ctypes.c_uint32
 FAST.ms_adpcm.argtypes = ctypes.c_char_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_int, ctypes.c_char_p
@@ -94,5 +97,3 @@ def stxc(px, w, h, tiles):
     n = FAST.stxc(px, w, h, tiles, out)
     return n, ctypes.string_at(out, 1024 * n + size) if n else None
 
-
-if __name__ == '__main__': build()

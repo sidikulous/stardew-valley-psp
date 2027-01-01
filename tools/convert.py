@@ -17,7 +17,7 @@ from pathlib import Path
 APP = getattr(sys, 'frozen', False)            # packaged by tools/converter/build.py
 ROOT = Path(sys._MEIPASS) if APP else Path(__file__).resolve().parents[1]
 TOOLS = ROOT / 'tools'
-sys.path.insert(0, str(TOOLS / 'unpack'))
+sys.path[:0] = [str(TOOLS / 'unpack'), str(TOOLS / 'lame')]
 import check_version
 from replace import replace
 
@@ -149,7 +149,7 @@ def steps(content, staging, assets, seen):
                 Step(f'pack {ll}', 'Converting the languages', 15, [pack + 'pack_lang.py', s, a, seen, ll], ('pack', f'read {ll}'))]
     out += [Step('read buttons', 'Reading the languages', 1, [unpack + 'unpack_lang.py', c, s, 'buttons']),
             Step('pack buttons', 'Converting the languages', 1, [pack + 'pack_lang.py', s, a, seen, 'buttons'], ('read buttons',))]
-    out += [Step(f'music {i}', 'Converting the music', 7, [sfx + 'make_tracks.py', c / 'XACT', s, a / 'music', f'{i}/{MUSIC_PARTS}'], ('english', 'maps')) for i in range(MUSIC_PARTS)]
+    out += [Step(f'music {i}', 'Converting the music', 11, [sfx + 'make_tracks.py', c / 'XACT', s, a / 'music', f'{i}/{MUSIC_PARTS}'], ('english', 'maps')) for i in range(MUSIC_PARTS)]
     return out
 
 
@@ -211,7 +211,7 @@ def run(todo, log, report, stop, jobs):
 
 def convert_data(content, work, report, stop, jobs):
     for d in (work.assets / 'music', work.log): d.mkdir(parents=True, exist_ok=True)
-    import fast                                # built here once, not by several steps at the same time
+    import mp3                                 # the two libraries are built here once, not by several steps at the same time
     began = time.time()
     run(steps(content, work.staging, work.assets, work.seen), work.log, report, stop, jobs)
     shutil.rmtree(work.seen, ignore_errors=True)
@@ -233,8 +233,8 @@ def with_icon(eboot, png):
 def data_id():
     """changes with each change of the converters: the converted data of an older version is then not correct for this one"""
     h = hashlib.sha256()
-    for d in ('unpack', 'pack', 'sfx'):
-        for f in sorted(p for p in (TOOLS / d).iterdir() if p.suffix in ('.py', '.txt', '.c') and p.name != 'cues.txt'): h.update(f.name.encode() + b'\0' + f.read_bytes())
+    for d in ('unpack', 'pack', 'sfx', 'lame'):
+        for f in sorted(p for p in (TOOLS / d).iterdir() if p.suffix in ('.py', '.txt', '.c', '.h') and p.name != 'cues.txt'): h.update(f.name.encode() + b'\0' + f.read_bytes())
     return h.hexdigest()
 
 
@@ -267,11 +267,16 @@ def put(source, to, wrote, stop):
     finally: tmp.unlink(missing_ok=True)
 
 
+def songs(folder):
+    """the music and ambience, which are not in assets.pak"""
+    return sorted(f for f in folder.glob('*') if f.suffix in ('.mp3', '.adp'))
+
+
 def install(program, target, work, report, stop):
     """the program and, if work is given, the converted data. Everything else in the folder stays: settings and logs"""
     icon = (work.icon if work else target / 'icon0.png').read_bytes()
     small = {PROGRAM[0]: with_icon((program / PROGRAM[0]).read_bytes(), icon), PROGRAM[1]: (program / PROGRAM[1]).read_bytes()}
-    big = {'assets.pak': work.pak, **{f'assets/music/{f.name}': f for f in sorted((work.assets / 'music').glob('*.adp'))}} if work else {}
+    big = {'assets.pak': work.pak, **{f'assets/music/{f.name}': f for f in songs(work.assets / 'music')}} if work else {}
     whole, at = sum(map(len, small.values())) + sum(f.stat().st_size for f in big.values()), 0
 
     def wrote(n):
@@ -280,7 +285,7 @@ def install(program, target, work, report, stop):
         report(at / whole, 'Copying the game')
     if work:
         (target / 'converted.json').unlink(missing_ok=True)
-        for f in (target / 'assets/music').glob('*.adp'):
+        for f in songs(target / 'assets/music'):
             if f'assets/music/{f.name}' not in big: f.unlink()
         note = {'data': data_id(), 'files': {n: f.stat().st_size for n, f in big.items()}}
     for n, f in {**big, **small}.items(): put(f, target / n, wrote, stop)

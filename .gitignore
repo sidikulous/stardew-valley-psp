@@ -4,6 +4,7 @@ __pycache__/
 /dist/
 /program/
 /tools/unpack/libfast.*
+/tools/lame/liblame.*
 /tools/staging/
 /assets/
 /assets.pak

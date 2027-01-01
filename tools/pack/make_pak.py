@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make_pak.py: the files under assets/ in one, assets.pak (the format is in src/engine/pack.c). The music streams (*.adp) stay out:
+"""make_pak.py: the files under assets/ in one, assets.pak (the format is in src/engine/pack.c). The music streams (*.mp3, *.adp) stay out:
 the game reads several of them at once, for minutes, each through a handle of its own.
 
   python3 tools/pack/make_pak.py [ASSETS_DIR [OUT]]   writes OUT (assets.pak) unless it is newer than everything in ASSETS_DIR
@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'unpack'))
 from replace import replace
 
-SKIP = ('.adp',)
+SKIP = ('.mp3', '.adp')
 
 
 def fnv(h, name):
