@@ -162,6 +162,7 @@ You cannot install mods for the PC version. But the most popular ideas are built
 | Show favorite gifts | You see what a villager loves, on the Social page and in the calendar |
 | Show sell prices | You see what an item brings when you sell it |
 | Show experience bars | You see how far you are from the next skill level |
+| HUD size | The clock, the toolbar, the bars and the messages are up to one and a half times as large. To keep the toolbar at the bottom of the screen, turn on Lock Toolbar on the Options page |
 
 **Cheats**
 
