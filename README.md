@@ -91,7 +91,7 @@ You need:
 
 For PPSSPP, open `EBOOT.PBP` in the new folder. In the settings of PPSSPP, set System > PSP model to PSP-2000/3000.
 
-**New version later?** Run the new converter with the same folder for the result, then copy the files that it names. Your saved games stay.
+**Updates:** For most updates, you only need to replace `EBOOT.PBP`. Run the new converter with the same folder for the result, then copy the new `EBOOT.PBP` to `PSP/GAME/Stardew Valley` on the memory stick and replace the old file. Copy the complete folder only if the release notes tell you to. Your saved games stay.
 
 ## Bring a farm from the PC
 
@@ -201,7 +201,7 @@ You cannot install mods for the PC version. But the most popular ideas are built
 | Can I use mods? | PC mods do not work. The game has its own [Mods page](#mods). |
 | Can I use my saved games from the PC? | Yes, farms from version 1.6. See [Bring a farm from the PC](#bring-a-farm-from-the-pc). Farms from the PSP cannot go back to the PC. |
 | Where are my saved games? | In `PSP/SAVEDATA` on the memory stick. The names of their folders start with `SDWV`. Copy these folders to your computer to have a backup. |
-| How do I update the game? | Run the new converter with the same folder for the result, then copy the files that it names. Your saved games stay. |
+| How do I update the game? | For most updates, you only need to replace `EBOOT.PBP`. Run the new converter with the same folder for the result, then copy the new `EBOOT.PBP` to the game's folder on the memory stick. Copy the complete folder only if the release notes tell you to. Your saved games stay. |
 
 **If something does not work**
 
